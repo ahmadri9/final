@@ -66,7 +66,7 @@
     </style>
 </head>
 <body>
-    <!-- =================== TOP LANGUAGE BAR ==================== -->
+    <!-- ==================== TOP LANGUAGE BAR ==================== -->
     <div class="bg-ink text-slate-200 border-b border-slate-800 text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
             <span id="top-bar-note" class="truncate text-slate-300">
@@ -171,7 +171,10 @@
                 </div>
 
                 <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-[2.75rem] font-black font-heading leading-tight mb-4">
-                    حلول تغليف وألمنيوم احترافية بمعايير جودة عالمية
+                    حلول تغليف وألمنيوم احترافية بمعايير
+                </h1>
+                 <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-[2.75rem] font-black font-heading leading-tight mb-4">
+                     جودة عالمية
                 </h1>
 
                 <p id="hero-subtitle" class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mb-6">
@@ -292,7 +295,7 @@
     <!-- ==================== FLOATING WHATSAPP ICON ==================== -->
     <a
         id="floating-whatsapp-btn"
-        href="https://wa.me/966554108767"
+        href="https://wa.me/966535966567"
         target="_blank"
         rel="noopener"
         aria-label="تواصل معنا عبر واتساب"
@@ -321,4 +324,509 @@
         <div class="p-5 border-t border-slate-200 bg-canvas space-y-3">
             <div class="flex items-center justify-between text-sm font-bold text-ink">
                 <span id="cart-total-label">إجمالي القطع/الكميات:</span>
-                <span id="cart-total-qty" class="text-lg font-black text-accent">
+                <span id="cart-total-qty" class="text-lg font-black text-accent">0</span>
+            </div>
+            <button id="send-whatsapp-btn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors disabled:opacity-40">
+                إرسال الطلب عبر واتساب (0535966567)
+            </button>
+        </div>
+    </aside>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white px-5 py-3 rounded-xl shadow-xl text-sm font-bold opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+        <span id="toast-msg">تمت الإضافة</span>
+    </div>
+
+    <script>
+        const I18N = {
+            ar: {
+                pageTitle: 'جودي باك | كتالوج المنتجات — مصنع جودي الدولي للتعبئة والتغليف',
+                topBarNote: 'مدينة جدة الصناعية الثالثة • مصنع جودي الدولي للتصنيع والتعبئة والتغليف',
+                logoSub: 'جودي باك',
+                brandName: 'مصنع جودي الدولية',
+                brandSub: 'للتصنيع والتغليف',
+                searchPlaceholder: 'ابحث عن صنف أو مقاس...',
+                cartLabel: 'سلة الطلب',
+                heroBadge: 'مصنع جودي الدولي للتصنيع والتعبئة والتغليف',
+                heroTitle: 'حلول تغليف وألمنيوم احترافية بمعايير جودة عالمية',
+                heroSubtitle: 'نصنّع ونورّد أجود أطباق الألمنيوم، صحون السرفيس، الأكواب الحرارية، ورولات القصدير من مدينة جدة الصناعية الثالثة إلى كافة مناطق المملكة.',
+                heroCtaProducts: 'تصفح المنتجات',
+                heroCtaQuote: 'طلب عرض سعر',
+                statLines: 'خطوط أصناف رئيسية',
+                statBranches: 'فروع في المملكة',
+                statQuality: 'جودة غذائية معتمدة',
+                catalogBadge: 'توريد مباشر من المصنع',
+                catalogHeading: 'الأصناف والمنتجات',
+                resetFilters: 'إعادة ضبط',
+                noProducts: 'لا توجد أصناف مطابقة لبحثك.',
+                addToCart: 'أضف لسلة الطلب',
+                addedToast: (name) => `تمت إضافة "${name}"`,
+                resultsCount: (shown, total) => `عرض ${shown} من ${total} صنف`,
+                categories: {
+                    all: 'جميع الأصناف',
+                    divided: 'أصناف مقسمة',
+                    rectangular: 'أصناف مستطيلة',
+                    round: 'أصناف دائرية',
+                    serving: 'صحون السرفيس',
+                    foil: 'رولات القصدير',
+                    cups: 'أكواب'
+                },
+                branchesTag: 'التغطية الجغرافية',
+                branchesHeading: 'فروع المبيعات وأرقام التواصل',
+                callBtn: 'اتصال',
+                whatsappBtn: 'واتساب',
+                branches: [
+                    { badge: 'المقر الرئيسي', city: 'جدة', phone: '0532863251 - 0530232337', tel: '0532863251', wa: '966532863251' },
+                    { badge: 'الوسطى', city: 'الرياض', phone: '0539135925', tel: '0539135925', wa: '966539135925' },
+                    { badge: 'الشرقية', city: 'الدمام', phone: '0559366833', tel: '0559366833', wa: '966559366833' },
+                    { badge: 'الغربية', city: 'المدينة المنورة', phone: '0539135516', tel: '0539135516', wa: '966539135516' },
+                    { badge: 'الشمالية', city: 'تبوك', phone: '0539135516', tel: '0539135516', wa: '966539135516' }
+                ],
+                contactHeading: 'طلب عرض سعر أو تواصل مباشر',
+                contactDesc: 'للعقود السنوية والكميات الخاصة، أرسل بياناتك وسيتواصل معك فريق المبيعات.',
+                contactName: 'الاسم أو اسم المنشأة',
+                contactInfo: 'رقم الجوال / البريد الإلكتروني',
+                contactDetails: 'اكتب الأصناف والكميات المطلوبة...',
+                contactSubmit: 'إرسال الطلب',
+                contactSentToast: 'تم فتح واتساب لإرسال طلبك بنجاح.',
+                footerCopy: 'جميع الحقوق محفوظة © مصنع جودي الدولي للتصنيع والتعبئة والتغليف',
+                footerMeta: 'جدة الصناعية الثالثة، 22772 • السبت – الخميس (10 ص – 5 م)',
+                cartTitle: 'سلة الاستفسارات — JOODY PACK',
+                cartEmpty: 'سلة الاستفسارات فارغة حالياً',
+                cartTotalLabel: 'إجمالي القطع/الكميات:',
+                sendWhatsApp: 'إرسال الطلب عبر واتساب (0535966567)',
+                qtyLabel: 'الكمية',
+                removeBtn: 'حذف',
+                waFloatingLabel: 'تواصل معنا عبر واتساب',
+                waFloatingGreeting: 'السلام عليكم مصنع جودي باك، أرغب في الاستفسار.',
+                waHeader: 'السلام عليكم مصنع جودي باك، أرغب في طلب عرض سعر:',
+                waContactHeader: 'السلام عليكم مصنع جودي باك، طلب عرض سعر / تواصل مباشر:',
+                waName: 'الاسم / المنشأة',
+                waContact: 'التواصل',
+                waDetails: 'التفاصيل'
+            },
+            en: {
+                pageTitle: 'Joody Pack | Product Catalog — Joody International Packaging Factory',
+                topBarNote: 'Jeddah 3rd Industrial City • Joody International Packaging Factory',
+                logoSub: 'Joody Pack',
+                brandName: 'Joody International',
+                brandSub: 'Manufacturing & Packaging',
+                searchPlaceholder: 'Search by item or size...',
+                cartLabel: 'Quote Cart',
+                heroBadge: 'Joody International Manufacturing & Packaging Factory',
+                heroTitle: 'Professional Packaging & Aluminum Solutions to Global Standards',
+                heroSubtitle: 'We manufacture and supply food-grade aluminum trays, serving platters, thermal cups, and foil rolls from Jeddah 3rd Industrial City across Saudi Arabia.',
+                heroCtaProducts: 'Browse Products',
+                heroCtaQuote: 'Request a Quote',
+                statLines: 'Core Product Lines',
+                statBranches: 'Branches in KSA',
+                statQuality: 'Food-Grade Certified',
+                catalogBadge: 'Direct Factory Supply',
+                catalogHeading: 'Products & Catalog',
+                resetFilters: 'Reset',
+                noProducts: 'No products match your search.',
+                addToCart: 'Add to Quote Cart',
+                addedToast: (name) => `Added "${name}"`,
+                resultsCount: (shown, total) => `Showing ${shown} of ${total} items`,
+                categories: {
+                    all: 'All Items',
+                    divided: 'Divided Trays',
+                    rectangular: 'Rectangular Trays',
+                    round: 'Round Trays',
+                    serving: 'Serving Platters',
+                    foil: 'Foil Rolls',
+                    cups: 'Cups'
+                },
+                branchesTag: 'Nationwide Coverage',
+                branchesHeading: 'Sales Branches & Contact Numbers',
+                callBtn: 'Call',
+                whatsappBtn: 'WhatsApp',
+                branches: [
+                    { badge: 'Headquarters', city: 'Jeddah', phone: '0532863251 - 0530232337', tel: '0532863251', wa: '966532863251' },
+                    { badge: 'Central', city: 'Riyadh', phone: '0539135925', tel: '0539135925', wa: '966539135925' },
+                    { badge: 'Eastern', city: 'Dammam', phone: '0559366833', tel: '0559366833', wa: '966559366833' },
+                    { badge: 'Western', city: 'Madinah', phone: '0539135516', tel: '0539135516', wa: '966539135516' },
+                    { badge: 'Northern', city: 'Tabuk', phone: '0539135516', tel: '0539135516', wa: '966539135516' }
+                ],
+                contactHeading: 'Request a Quote or Direct Inquiry',
+                contactDesc: 'For annual contracts and bulk orders, send your details and our sales team will reach out.',
+                contactName: 'Name or Company Name',
+                contactInfo: 'Phone Number / Email',
+                contactDetails: 'List required items and quantities...',
+                contactSubmit: 'Send Request',
+                contactSentToast: 'WhatsApp opened to send your request.',
+                footerCopy: 'All rights reserved © Joody International Manufacturing & Packaging Factory',
+                footerMeta: 'Jeddah 3rd Industrial City, 22772 • Sat – Thu (10 AM – 5 PM)',
+                cartTitle: 'Quote Cart — JOODY PACK',
+                cartEmpty: 'Your quote cart is currently empty',
+                cartTotalLabel: 'Total Items/Qty:',
+                sendWhatsApp: 'Send Request via WhatsApp (0535966567)',
+                qtyLabel: 'Qty',
+                removeBtn: 'Remove',
+                waFloatingLabel: 'Chat with us on WhatsApp',
+                waFloatingGreeting: 'Hello Joody Pack, I would like to inquire.',
+                waHeader: 'Hello Joody Pack, I would like to request a quote:',
+                waContactHeader: 'Hello Joody Pack, quote / direct inquiry:',
+                waName: 'Name / Company',
+                waContact: 'Contact',
+                waDetails: 'Details'
+            }
+        };
+
+        const products = [
+            {
+                id: 1,
+                category: 'divided',
+                name: { ar: 'صحن ألمنيوم مقسم (3 خانات)', en: '3-Compartment Aluminum Tray' },
+                spec: { ar: '22×17 سم • مقاوم للحرارة', en: '22×17 cm • Heat Resistant' },
+                desc: { ar: 'فواصل متينة لحفظ الوجبات الرئيسية والسلطات دون اختلاط.', en: 'Sturdy dividers to keep main dishes and sides separate.' }
+            },
+            {
+                id: 2,
+                category: 'divided',
+                name: { ar: 'صحن ألمنيوم مقسم (2 خانة)', en: '2-Compartment Aluminum Tray' },
+                spec: { ar: '22×17 سم • للمطاعم والإعاشة', en: '22×17 cm • Catering & Restaurants' },
+                desc: { ar: 'مثالي لوجبات الغداء والتوصيل مع غطاء محكم.', en: 'Ideal for lunches and delivery with a tight-fitting lid.' }
+            },
+            {
+                id: 3,
+                category: 'rectangular',
+                name: { ar: 'حافظة مستطيلة كبيرة', en: 'Large Rectangular Container' },
+                spec: { ar: '32×26 سم • سعة عائلية', en: '32×26 cm • Family Size' },
+                desc: { ar: 'مناسبة للأرز والمشويات وصواني الفرن والبوفيهات.', en: 'Great for rice, grills, oven pans, and buffets.' }
+            },
+            {
+                id: 4,
+                category: 'rectangular',
+                name: { ar: 'حافظة مستطيلة وسط', en: 'Medium Rectangular Container' },
+                spec: { ar: '20×14 سم • Food-Grade', en: '20×14 cm • Food-Grade' },
+                desc: { ar: 'الأكثر طلباً لدى المطاعم وتطبيقات التوصيل.', en: 'Most requested by restaurants and delivery apps.' }
+            },
+            {
+                id: 5,
+                category: 'round',
+                name: { ar: 'صحن دائري عميق', en: 'Deep Round Tray' },
+                spec: { ar: 'قطر 18 سم • توزيع حراري', en: '18 cm Dia • Even Heat' },
+                desc: { ar: 'مناسب للفطائر، الحلويات، والمخبوزات الطازجة.', en: 'Suitable for pies, desserts, and fresh baked goods.' }
+            },
+            {
+                id: 6,
+                category: 'serving',
+                name: { ar: 'صحن سرفيس ضيافة بيضاوي', en: 'Oval Hospitality Serving Platter' },
+                spec: { ar: '45×32 سم • سماكة إضافية', en: '45×32 cm • Extra Gauge' },
+                desc: { ar: 'تصميم أنيق ومتين للولائم والفنادق والمناسبات.', en: 'Durable, refined design for banquets, hotels, and events.' }
+            },
+            {
+                id: 7,
+                category: 'foil',
+                name: { ar: 'رول قصدير شديد التحمل', en: 'Heavy-Duty Foil Roll' },
+                spec: { ar: '45 سم × 150 م • صناعي', en: '45 cm × 150 m • Commercial' },
+                desc: { ar: 'سماكة عالية للشوي والتغليف في المطابخ الاحترافية.', en: 'High gauge for grilling and wrapping in commercial kitchens.' }
+            },
+            {
+                id: 8,
+                category: 'cups',
+                name: { ar: 'أكواب ورقية للمشروبات الساخنة', en: 'Hot Beverage Paper Cups' },
+                spec: { ar: '8 أونص • عازل للحرارة', en: '8 oz • Thermal Insulated' },
+                desc: { ar: 'مناسبة للمقاهي، الفنادق، المكاتب، والاستخدام اليومي.', en: 'Ideal for cafes, hotels, offices, and daily use.' }
+            }
+        ];
+
+        let currentLang = localStorage.getItem('joodypack_lang') === 'en' ? 'en' : 'ar';
+        let cart = [];
+        let activeCategory = 'all';
+        let searchQuery = '';
+
+        function handleLogoImageLoad(imgEl) {
+            const svgWrap = document.getElementById('brand-logo-svg-wrap');
+            imgEl.classList.remove('hidden');
+            if (svgWrap) svgWrap.classList.add('hidden');
+        }
+
+        function handleLogoImageError(imgEl) {
+            const svgWrap = document.getElementById('brand-logo-svg-wrap');
+            imgEl.classList.add('hidden');
+            if (svgWrap) svgWrap.classList.remove('hidden');
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'ar';
+            localStorage.setItem('joodypack_lang', currentLang);
+            const t = I18N[currentLang];
+
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('page-title').textContent = t.pageTitle;
+
+            const btnAr = document.getElementById('lang-btn-ar');
+            const btnEn = document.getElementById('lang-btn-en');
+            if (currentLang === 'ar') {
+                btnAr.className = 'px-2.5 py-0.5 rounded-md font-bold transition-colors bg-goldbrand text-ink';
+                btnEn.className = 'px-2.5 py-0.5 rounded-md font-bold transition-colors text-slate-300 hover:text-white';
+            } else {
+                btnEn.className = 'px-2.5 py-0.5 rounded-md font-bold transition-colors bg-goldbrand text-ink';
+                btnAr.className = 'px-2.5 py-0.5 rounded-md font-bold transition-colors text-slate-300 hover:text-white';
+            }
+
+            document.getElementById('top-bar-note').textContent = t.topBarNote;
+            document.getElementById('logo-sub-text').textContent = t.logoSub;
+            document.getElementById('brand-name').textContent = t.brandName;
+            document.getElementById('brand-sub').textContent = t.brandSub;
+            document.getElementById('header-search').placeholder = t.searchPlaceholder;
+            document.getElementById('mobile-search').placeholder = t.searchPlaceholder;
+            document.getElementById('cart-label').textContent = t.cartLabel;
+
+            document.getElementById('hero-badge').textContent = t.heroBadge;
+            document.getElementById('hero-title').textContent = t.heroTitle;
+            document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
+            document.getElementById('hero-cta-products').textContent = t.heroCtaProducts;
+            document.getElementById('hero-cta-quote').textContent = t.heroCtaQuote;
+            document.getElementById('stat-lines').textContent = t.statLines;
+            document.getElementById('stat-branches').textContent = t.statBranches;
+            document.getElementById('stat-quality').textContent = t.statQuality;
+
+            document.getElementById('catalog-badge').textContent = t.catalogBadge;
+            document.getElementById('catalog-heading').textContent = t.catalogHeading;
+            document.getElementById('reset-filters-btn').textContent = t.resetFilters;
+
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const key = btn.dataset.category;
+                if (t.categories[key]) btn.textContent = t.categories[key];
+            });
+
+            document.getElementById('branches-tag').textContent = t.branchesTag;
+            document.getElementById('branches-heading').textContent = t.branchesHeading;
+            renderBranches();
+
+            document.getElementById('contact-heading').textContent = t.contactHeading;
+            document.getElementById('contact-desc').textContent = t.contactDesc;
+            document.getElementById('contact-name').placeholder = t.contactName;
+            document.getElementById('contact-info').placeholder = t.contactInfo;
+            document.getElementById('contact-details').placeholder = t.contactDetails;
+            document.getElementById('contact-submit').textContent = t.contactSubmit;
+
+            document.getElementById('footer-copy').textContent = t.footerCopy;
+            document.getElementById('footer-meta').textContent = t.footerMeta;
+
+            const waFloat = document.getElementById('floating-whatsapp-btn');
+            if (waFloat) {
+                waFloat.setAttribute('aria-label', t.waFloatingLabel);
+                waFloat.setAttribute('title', t.waFloatingLabel);
+                waFloat.href = `https://wa.me/966535966567?text=${encodeURIComponent(t.waFloatingGreeting)}`;
+            }
+
+            document.getElementById('cart-title').textContent = t.cartTitle;
+            document.getElementById('cart-total-label').textContent = t.cartTotalLabel;
+            document.getElementById('send-whatsapp-btn').textContent = t.sendWhatsApp;
+
+            renderProducts();
+            updateCartUI();
+        }
+
+        function renderBranches() {
+            const t = I18N[currentLang];
+            const box = document.getElementById('branches-grid');
+            box.innerHTML = t.branches.map(b => `
+                <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold text-amberline bg-amber-50 px-2.5 py-0.5 rounded-full">${b.badge}</span>
+                        <h3 class="text-lg font-black font-heading text-ink mt-2.5">${b.city}</h3>
+                        <p dir="ltr" class="text-xs font-semibold text-muted mt-1 text-start">${b.phone}</p>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <a href="tel:${b.tel}" class="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-center text-xs font-bold text-ink hover:bg-slate-50">${t.callBtn}</a>
+                        <a href="https://wa.me/${b.wa}" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">${t.whatsappBtn}</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getProductSVG(category) {
+            const map = {
+                divided: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><path d="M12 34 L108 34 L96 78 L24 78 Z" fill="#CBD5E1" stroke="#475569" stroke-width="2"/><rect x="8" y="27" width="104" height="9" rx="3" fill="#F1F5F9" stroke="#64748B"/><line x1="60" y1="36" x2="60" y2="77" stroke="#0F172A" stroke-width="2.5"/><line x1="60" y1="56" x2="100" y2="56" stroke="#0F172A" stroke-width="2.5"/></svg>`,
+                rectangular: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><path d="M16 32 L104 32 L92 78 L28 78 Z" fill="#E2E8F0" stroke="#475569" stroke-width="2"/><rect x="12" y="25" width="96" height="9" rx="3" fill="#F8FAFC" stroke="#64748B"/><path d="M36 48 H84 M36 60 H84" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>`,
+                round: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><ellipse cx="60" cy="44" rx="46" ry="20" fill="#F1F5F9" stroke="#475569" stroke-width="2"/><ellipse cx="60" cy="44" rx="35" ry="13" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/><path d="M18 48 C22 76, 98 76, 102 48" fill="#CBD5E1" stroke="#475569" stroke-width="2"/></svg>`,
+                serving: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><ellipse cx="60" cy="52" rx="52" ry="21" fill="#CBD5E1" stroke="#475569" stroke-width="2"/><ellipse cx="60" cy="50" rx="43" ry="14" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/></svg>`,
+                foil: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><rect x="16" y="34" width="88" height="36" rx="7" fill="#0F766E" fill-opacity="0.14" stroke="#0F766E" stroke-width="2"/><rect x="24" y="41" width="72" height="22" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.5"/><ellipse cx="24" cy="52" rx="6" ry="11" fill="#0F172A"/></svg>`,
+                cups: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><path d="M38 28 L82 28 L74 84 L46 84 Z" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/><rect x="34" y="20" width="52" height="9" rx="4" fill="#D97706"/><rect x="42" y="44" width="36" height="22" rx="2" fill="#0F172A"/></svg>`
+            };
+            return map[category] || map.rectangular;
+        }
+
+        const gridEl = document.getElementById('products-grid');
+        const countEl = document.getElementById('results-count');
+        const resetBtn = document.getElementById('reset-filters-btn');
+
+        function renderProducts() {
+            const t = I18N[currentLang];
+            const q = searchQuery.trim().toLowerCase();
+            const list = products.filter(p => {
+                const okCat = activeCategory === 'all' || p.category === activeCategory;
+                const hay = `${p.name.ar} ${p.name.en} ${p.spec.ar} ${p.spec.en} ${p.desc.ar} ${p.desc.en}`.toLowerCase();
+                const okSearch = !q || hay.includes(q);
+                return okCat && okSearch;
+            });
+
+            countEl.textContent = t.resultsCount(list.length, products.length);
+            resetBtn.classList.toggle('hidden', activeCategory === 'all' && !q);
+
+            if (!list.length) {
+                gridEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center text-muted font-semibold">${t.noProducts}</div>`;
+                return;
+            }
+
+            gridEl.innerHTML = list.map(p => `
+                <article class="bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between hover:border-accent hover:shadow-md transition-all group">
+                    <div>
+                        <div class="bg-canvas rounded-xl py-6 mb-4 flex items-center justify-center border border-slate-100">
+                            <div class="group-hover:scale-105 transition-transform">${getProductSVG(p.category)}</div>
+                        </div>
+                        <span class="inline-block text-[11px] font-bold text-accent bg-teal-50 px-2.5 py-0.5 rounded-full mb-2">${p.spec[currentLang]}</span>
+                        <h3 class="text-base font-extrabold font-heading text-ink">${p.name[currentLang]}</h3>
+                        <p class="text-xs text-muted mt-1.5 leading-relaxed">${p.desc[currentLang]}</p>
+                    </div>
+                    <button onclick="addToCart(${p.id})" class="mt-5 w-full py-2.5 rounded-xl bg-ink hover:bg-accent text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                        <span>+</span> ${t.addToCart}
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        document.querySelectorAll('.cat-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-pill').forEach(b => {
+                    b.classList.remove('active', 'bg-ink', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                });
+                btn.classList.add('active', 'bg-ink', 'text-white', 'shadow-sm');
+                btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                activeCategory = btn.dataset.category;
+                renderProducts();
+            });
+        });
+
+        function syncSearch(val) {
+            searchQuery = val;
+            const headerInput = document.getElementById('header-search');
+            const mobileInput = document.getElementById('mobile-search');
+            if (headerInput) headerInput.value = val;
+            if (mobileInput) mobileInput.value = val;
+            renderProducts();
+        }
+        document.getElementById('header-search')?.addEventListener('input', e => syncSearch(e.target.value));
+        document.getElementById('mobile-search')?.addEventListener('input', e => syncSearch(e.target.value));
+
+        resetBtn.addEventListener('click', () => {
+            syncSearch('');
+            document.querySelector('.cat-pill[data-category="all"]').click();
+        });
+
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            t.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none'), 2200);
+        }
+
+        function addToCart(id) {
+            const p = products.find(x => x.id === id);
+            const ex = cart.find(x => x.id === id);
+            if (ex) ex.qty += 1;
+            else cart.push({ id: p.id, qty: 1 });
+            updateCartUI();
+            showToast(I18N[currentLang].addedToast(p.name[currentLang]));
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(x => x.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const t = I18N[currentLang];
+            const total = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cart-badge').textContent = total;
+            document.getElementById('cart-total-qty').textContent = total;
+            const waBtn = document.getElementById('send-whatsapp-btn');
+            const box = document.getElementById('cart-items');
+
+            if (!cart.length) {
+                waBtn.disabled = true;
+                box.innerHTML = `<div class="text-center py-16 text-muted text-sm font-semibold">${t.cartEmpty}</div>`;
+                return;
+            }
+            waBtn.disabled = false;
+            box.innerHTML = cart.map(item => {
+                const p = products.find(x => x.id === item.id);
+                const name = p ? p.name[currentLang] : '';
+                return `
+                    <div class="p-3.5 rounded-xl bg-canvas border border-slate-200 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="text-sm font-bold text-ink truncate">${name}</div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold">-</button>
+                                <span class="text-sm font-black w-6 text-center">${item.qty}</span>
+                                <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold">+</button>
+                            </div>
+                        </div>
+                        <button onclick="updateQty(${item.id}, -999)" class="text-xs font-bold text-rose-600 hover:underline">${t.removeBtn}</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
+            if (!cart.length) return;
+            const t = I18N[currentLang];
+            const lines = cart.map(i => {
+                const p = products.find(x => x.id === i.id);
+                const name = p ? p.name[currentLang] : '';
+                return `• ${name} (${t.qtyLabel}: ${i.qty})`;
+            }).join('\n');
+            const msg = `${t.waHeader}\n${lines}`;
+            window.open(`https://wa.me/966535966567?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        });
+
+        const drawer = document.getElementById('cart-drawer');
+        const backdrop = document.getElementById('cart-backdrop');
+        document.getElementById('open-cart-btn').addEventListener('click', () => {
+            backdrop.classList.remove('hidden');
+            setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+            drawer.classList.remove('-translate-x-full', 'rtl:translate-x-full');
+        });
+        function closeCart() {
+            backdrop.classList.add('opacity-0');
+            drawer.classList.add('-translate-x-full', 'rtl:translate-x-full');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
+        }
+        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+        backdrop.addEventListener('click', closeCart);
+
+        document.getElementById('contact-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const t = I18N[currentLang];
+            const inputs = e.target.querySelectorAll('input, textarea');
+            const nameOrCompany = (inputs[0]?.value || '').trim();
+            const contactInfo = (inputs[1]?.value || '').trim();
+            const details = (inputs[2]?.value || '').trim();
+
+            const msg = [
+                t.waContactHeader,
+                `• ${t.waName}: ${nameOrCompany}`,
+                `• ${t.waContact}: ${contactInfo}`,
+                `• ${t.waDetails}: ${details}`
+            ].join('\n');
+
+            window.open(`https://wa.me/966535966567?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+            e.target.reset();
+            showToast(t.contactSentToast);
+        });
+
+        setLanguage(currentLang);
+    </script>
+</body>
+</html>
